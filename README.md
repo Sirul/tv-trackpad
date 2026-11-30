@@ -21,7 +21,7 @@ Turn your Android phone into a **precision multitouch trackpad with an on-screen
   - Auto-detects installed streaming and media apps (Netflix, YouTube, Prime Video, Disney+, Max, Movistar+, Plex, Kodi, Jellyfin, VLC, Twitch, Spotify, and more) via Play-Store-safe `<queries>` declarations (no `QUERY_ALL_PACKAGES`), plus a `+` button to add custom apps and launch them directly onto the external display in fullscreen.
 - **Android-Style 5-Icon Navigation & Full Unicode Keyboard Bar**:
   - Clean vector icons for **Media Mode**, **Back**, **Apps** (`KEYCODE_ALL_APPS`), **Recents**, and a collapsible **Keyboard** bar supporting ASCII and full Unicode text (accents, `ñ`, symbols, and emojis) while preserving your clipboard.
-- **OLED Dim Mode**: Switches the trackpad UI to pure black and lowers screen brightness to minimum so your phone doesn't light up a dark room while watching movies.
+- **OLED Dim Mode**: Switches the trackpad UI to pure black (`#000000`) and dims all controls without overriding your system brightness, so your phone doesn't light up a dark room while watching movies.
 - **Auto Display Detection & Multi-language UI**: Automatically detects external displays and resolution/rotation changes, with built-in **English** and **Spanish** localization.
 
 ## Screenshots

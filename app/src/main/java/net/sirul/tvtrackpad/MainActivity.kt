@@ -119,6 +119,7 @@ class MainActivity : AppCompatActivity() {
 
     // Views
     private lateinit var rootContainer: View
+    private lateinit var topBar: View
     private lateinit var statusDot: View
     private lateinit var statusTitle: TextView
     private lateinit var statusSubtitle: TextView
@@ -393,6 +394,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun bindViews() {
         rootContainer = findViewById(R.id.rootContainer)
+        topBar = findViewById(R.id.topBar)
         statusDot = findViewById(R.id.statusDot)
         statusTitle = findViewById(R.id.statusTitle)
         statusSubtitle = findViewById(R.id.statusSubtitle)
@@ -1012,15 +1014,12 @@ class MainActivity : AppCompatActivity() {
             if (oledMode) Color.BLACK else ContextCompat.getColor(this, R.color.bg_dark)
         )
         val alpha = if (oledMode) 0.25f else 1.0f
+        topBar.alpha = alpha
         mouseButtonsRow.alpha = alpha
         mediaAppsSection.alpha = alpha
         mediaControlsSection.alpha = alpha
         navRow.alpha = alpha
         btnOled.text = if (oledMode) getString(R.string.btn_oled_normal) else getString(R.string.btn_oled)
-
-        val lp = window.attributes
-        lp.screenBrightness = if (oledMode) 0.02f else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
-        window.attributes = lp
     }
 
     private fun checkShizukuAndBind() {
