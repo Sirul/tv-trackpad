@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Trackpad frame sized within the 66dp adaptive icon safe zone (radius 33 from 54,54) -->
+    <path
+        android:fillColor="#1E2330"
+        android:strokeColor="#8AB4F8"
+        android:strokeWidth="2.5"
+        android:pathData="M37,35 L71,35 A4.5,4.5 0 0,1 75.5,39.5 L75.5,68.5 A4.5,4.5 0 0,1 71,73 L37,73 A4.5,4.5 0 0,1 32.5,68.5 L32.5,39.5 A4.5,4.5 0 0,1 37,35 Z" />
+    <!-- Divider line for trackpad buttons -->
+    <path
+        android:strokeColor="#558AB4F8"
+        android:strokeWidth="1.8"
+        android:pathData="M34,63 L74,63 M54,63 L54,72" />
+    <!-- Mouse cursor pointer -->
+    <path
+        android:fillColor="#8AB4F8"
+        android:pathData="M48,41 L48,57 L52.2,53.4 L55.1,59.2 L57.9,57.8 L55,52 L60.2,52 Z" />
+</vector>

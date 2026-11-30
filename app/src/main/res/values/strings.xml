@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TV Trackpad</string>
+
+    <!-- Top bar & buttons -->
+    <string name="status_connecting_shizuku">Connecting to Shizuku…</string>
+    <string name="status_detecting_displays">Detecting displays…</string>
+    <string name="btn_connect">Connect</string>
+    <string name="btn_retry">Retry</string>
+    <string name="btn_authorize">Authorize</string>
+    <string name="btn_enable_cursor">Enable pointer</string>
+    <string name="btn_oled">OLED</string>
+    <string name="btn_oled_normal">Normal</string>
+    <string name="btn_settings">Settings</string>
+
+    <!-- Trackpad & mouse buttons -->
+    <string name="trackpad_hint_1">1 finger: move  ·  Tap: left click</string>
+    <string name="trackpad_hint_2">Double-tap &amp; drag: select / move</string>
+    <string name="trackpad_hint_3">2 fingers: scroll  ·  Tap: right click</string>
+    <string name="trackpad_hint_4">3-finger tap: middle click</string>
+    <string name="btn_left_click">Left click</string>
+    <string name="btn_right_click">Right click</string>
+
+    <!-- Navigation & keyboard bar -->
+    <string name="btn_remote">Media remote</string>
+    <string name="btn_trackpad">Trackpad</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_apps">Apps</string>
+    <string name="btn_recents">Recents</string>
+    <string name="btn_keyboard">Keyboard</string>
+    <string name="hint_send_text">Type text for TV…</string>
+    <string name="btn_send">Send</string>
+
+    <!-- TV / Media Remote panel -->
+    <string name="remote_apps_label">Quick launch on TV</string>
+    <string name="remote_add_app">Add app</string>
+    <string name="remote_add_app_title">Add app to TV launcher</string>
+    <string name="remote_add_app_hint_pkg">Package name (e.g. com.netflix.mediaclient)</string>
+    <string name="remote_add_app_hint_name">Display name (optional)</string>
+    <string name="remote_add_app_tip">Tip: You can find a package name in App Info or Play Store URL (?id=...). Long-press any custom app to remove it.</string>
+    <string name="remote_remove_app_title">Remove shortcut</string>
+    <string name="remote_remove_app_msg">Remove %1$s from the quick launch bar?</string>
+    <string name="remote_remove">Remove</string>
+    <string name="remote_add">Add</string>
+    <string name="remote_launching_app">Launching %1$s on TV…</string>
+    <string name="remote_launch_failed">Could not launch %1$s</string>
+    <string name="remote_rewind">Rewind</string>
+    <string name="remote_play_pause">Play / Pause</string>
+    <string name="remote_forward">Fast forward</string>
+    <string name="remote_vol_down">Volume down</string>
+    <string name="remote_vol_mute">Mute</string>
+    <string name="remote_vol_up">Volume up</string>
+
+    <!-- Connection & status messages -->
+    <string name="status_disconnected_title">Service disconnected</string>
+    <string name="status_disconnected_sub">Tap Connect to retry</string>
+    <string name="status_shizuku_stopped_title">Shizuku stopped</string>
+    <string name="status_shizuku_stopped_sub">Start Shizuku and return here</string>
+    <string name="status_shizuku_missing_title">Shizuku not detected</string>
+    <string name="status_shizuku_missing_sub">Open and start Shizuku first</string>
+    <string name="status_shizuku_outdated_title">Shizuku outdated</string>
+    <string name="status_shizuku_outdated_sub">Update Shizuku to v11 or higher</string>
+    <string name="status_permission_required_title">Shizuku permission required</string>
+    <string name="status_permission_required_sub">Grant access to control the mouse</string>
+    <string name="status_permission_denied_title">Permission denied</string>
+    <string name="status_permission_denied_sub">Authorize TV Trackpad in Shizuku</string>
+    <string name="status_starting_title">Starting mouse…</string>
+    <string name="status_starting_sub">Connecting via Shizuku</string>
+    <string name="status_connect_error_title">Connection error</string>
+    <string name="status_unknown_error">Unknown error</string>
+    <string name="status_start_error_title">Failed to start</string>
+    <string name="status_active_title">Trackpad active</string>
+    <string name="status_waiting_display_title">Waiting for external display</string>
+    <string name="status_waiting_display_sub">Connect your TV or monitor via HDMI/USB-C</string>
+    <string name="status_active_overlay_sub">%1$s · Pointer active (%2$dx%3$d)</string>
+    <string name="status_missing_overlay_sub">%1$s · Overlay permission required for pointer</string>
+    <string name="display_fallback_name">Display #%1$d</string>
+
+    <!-- Settings dialog -->
+    <string name="settings_title">TV Trackpad Settings</string>
+    <string name="settings_target_display">Target display</string>
+    <string name="settings_target_display_desc">Automatically select the external HDMI/USB-C display or pick a specific one.</string>
+    <string name="settings_display_auto">Auto (External TV/monitor)</string>
+    <string name="settings_display_phone">Phone</string>
+    <string name="settings_display_external">External</string>
+    <string name="settings_display_item">Display #%1$d (%2$s: %3$s)</string>
+    <string name="settings_sensitivity_fmt">Pointer speed: %.1fx</string>
+    <string name="settings_scroll_fmt">Scroll speed: %.1fx</string>
+    <string name="settings_cursor_size_fmt">Pointer size: %.1fx</string>
+    <string name="settings_auto_hide">Auto-hide pointer</string>
+    <string name="settings_auto_hide_off">Off (always visible)</string>
+    <string name="settings_auto_hide_sec">%1$d seconds</string>
+    <string name="settings_acceleration">Pointer acceleration</string>
+    <string name="settings_natural_scroll">Natural scroll (touch style)</string>
+    <string name="settings_save">Save</string>
+    <string name="settings_cancel">Cancel</string>
+    <string name="settings_restart">Restart</string>
+    <string name="toast_display_updated">Target display updated</string>
+
+    <!-- Diagnostics -->
+    <string name="diag_loading">Diagnostics: connecting…</string>
+    <string name="diag_not_connected">Service not connected</string>
+    <string name="diag_state_active">Active</string>
+    <string name="diag_state_inactive">Inactive</string>
+    <string name="diag_primary_display">Primary display</string>
+    <string name="diag_layer_inactive">Inactive</string>
+    <string name="diag_layer_shell_fmt">System (%1$s · %2$dx%3$d)</string>
+    <string name="diag_layer_fallback_fmt">Fallback (%1$s · %2$dx%3$d)</string>
+    <string name="diag_summary_fmt">Diagnostics:\nUID: %1$s | State: %2$s\nTarget: %3$s (%4$dx%5$d)\nPointer layer: %6$s</string>
+</resources>

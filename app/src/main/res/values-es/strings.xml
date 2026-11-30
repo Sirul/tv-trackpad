@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TV Trackpad</string>
+
+    <!-- Top bar & buttons -->
+    <string name="status_connecting_shizuku">Conectando con Shizuku…</string>
+    <string name="status_detecting_displays">Detectando pantallas…</string>
+    <string name="btn_connect">Conectar</string>
+    <string name="btn_retry">Reintentar</string>
+    <string name="btn_authorize">Autorizar</string>
+    <string name="btn_enable_cursor">Activar puntero</string>
+    <string name="btn_oled">OLED</string>
+    <string name="btn_oled_normal">Normal</string>
+    <string name="btn_settings">Ajustes</string>
+
+    <!-- Trackpad & mouse buttons -->
+    <string name="trackpad_hint_1">1 dedo: mover  ·  Toque: clic izquierdo</string>
+    <string name="trackpad_hint_2">Doble toque y arrastrar: seleccionar / mover</string>
+    <string name="trackpad_hint_3">2 dedos: scroll  ·  Toque: clic derecho</string>
+    <string name="trackpad_hint_4">Toque con 3 dedos: clic central</string>
+    <string name="btn_left_click">Clic izquierdo</string>
+    <string name="btn_right_click">Clic derecho</string>
+
+    <!-- Navigation & keyboard bar -->
+    <string name="btn_remote">Mando multimedia</string>
+    <string name="btn_trackpad">Trackpad</string>
+    <string name="btn_back">Atrás</string>
+    <string name="btn_apps">Apps</string>
+    <string name="btn_recents">Recientes</string>
+    <string name="btn_keyboard">Teclado</string>
+    <string name="hint_send_text">Escribir texto en la TV…</string>
+    <string name="btn_send">Enviar</string>
+
+    <!-- TV / Media Remote panel -->
+    <string name="remote_apps_label">Abrir en la TV</string>
+    <string name="remote_add_app">Añadir app</string>
+    <string name="remote_add_app_title">Añadir app al lanzador de TV</string>
+    <string name="remote_add_app_hint_pkg">Nombre del paquete (ej. com.netflix.mediaclient)</string>
+    <string name="remote_add_app_hint_name">Nombre visible (opcional)</string>
+    <string name="remote_add_app_tip">Consejo: puedes ver el paquete en Información de la app o en la URL de Play Store (?id=...). Mantén pulsada una app personalizada para quitarla.</string>
+    <string name="remote_remove_app_title">Quitar acceso directo</string>
+    <string name="remote_remove_app_msg">¿Quitar %1$s de la barra de lanzamiento rápido?</string>
+    <string name="remote_remove">Quitar</string>
+    <string name="remote_add">Añadir</string>
+    <string name="remote_launching_app">Abriendo %1$s en la TV…</string>
+    <string name="remote_launch_failed">No se pudo abrir %1$s</string>
+    <string name="remote_rewind">Retroceder</string>
+    <string name="remote_play_pause">Reproducir / Pausa</string>
+    <string name="remote_forward">Avanzar</string>
+    <string name="remote_vol_down">Bajar volumen</string>
+    <string name="remote_vol_mute">Silenciar</string>
+    <string name="remote_vol_up">Subir volumen</string>
+
+    <!-- Connection & status messages -->
+    <string name="status_disconnected_title">Servicio desconectado</string>
+    <string name="status_disconnected_sub">Toca Conectar para reintentar</string>
+    <string name="status_shizuku_stopped_title">Shizuku se detuvo</string>
+    <string name="status_shizuku_stopped_sub">Inicia Shizuku y vuelve aquí</string>
+    <string name="status_shizuku_missing_title">Shizuku no detectado</string>
+    <string name="status_shizuku_missing_sub">Abre Shizuku e inícialo primero</string>
+    <string name="status_shizuku_outdated_title">Shizuku desactualizado</string>
+    <string name="status_shizuku_outdated_sub">Actualiza Shizuku a v11 o superior</string>
+    <string name="status_permission_required_title">Permiso de Shizuku requerido</string>
+    <string name="status_permission_required_sub">Concede acceso para controlar el ratón</string>
+    <string name="status_permission_denied_title">Permiso denegado</string>
+    <string name="status_permission_denied_sub">Autoriza TV Trackpad en Shizuku</string>
+    <string name="status_starting_title">Iniciando ratón…</string>
+    <string name="status_starting_sub">Conectando con Shizuku</string>
+    <string name="status_connect_error_title">Error al conectar</string>
+    <string name="status_unknown_error">Error desconocido</string>
+    <string name="status_start_error_title">Error al iniciar</string>
+    <string name="status_active_title">Trackpad activo</string>
+    <string name="status_waiting_display_title">Esperando pantalla externa</string>
+    <string name="status_waiting_display_sub">Conecta tu monitor o TV por HDMI/USB-C</string>
+    <string name="status_active_overlay_sub">%1$s · Puntero activo (%2$dx%3$d)</string>
+    <string name="status_missing_overlay_sub">%1$s · Falta permiso para dibujar puntero</string>
+    <string name="display_fallback_name">Pantalla #%1$d</string>
+
+    <!-- Settings dialog -->
+    <string name="settings_title">Ajustes de TV Trackpad</string>
+    <string name="settings_target_display">Pantalla destino</string>
+    <string name="settings_target_display_desc">Selecciona automáticamente la pantalla externa conectada por HDMI/USB-C o elige una concreta.</string>
+    <string name="settings_display_auto">Auto (TV/monitor externo)</string>
+    <string name="settings_display_phone">Móvil</string>
+    <string name="settings_display_external">Externa</string>
+    <string name="settings_display_item">Pantalla #%1$d (%2$s: %3$s)</string>
+    <string name="settings_sensitivity_fmt">Velocidad del puntero: %.1fx</string>
+    <string name="settings_scroll_fmt">Velocidad de scroll: %.1fx</string>
+    <string name="settings_cursor_size_fmt">Tamaño del puntero: %.1fx</string>
+    <string name="settings_auto_hide">Auto-ocultar puntero</string>
+    <string name="settings_auto_hide_off">Desactivado (siempre visible)</string>
+    <string name="settings_auto_hide_sec">%1$d segundos</string>
+    <string name="settings_acceleration">Aceleración del puntero</string>
+    <string name="settings_natural_scroll">Scroll natural (estilo táctil)</string>
+    <string name="settings_save">Guardar</string>
+    <string name="settings_cancel">Cancelar</string>
+    <string name="settings_restart">Reiniciar</string>
+    <string name="toast_display_updated">Pantalla destino actualizada</string>
+
+    <!-- Diagnostics -->
+    <string name="diag_loading">Diagnóstico: conectando…</string>
+    <string name="diag_not_connected">Servicio no conectado</string>
+    <string name="diag_state_active">Activo</string>
+    <string name="diag_state_inactive">Inactivo</string>
+    <string name="diag_primary_display">Pantalla principal</string>
+    <string name="diag_layer_inactive">Inactivo</string>
+    <string name="diag_layer_shell_fmt">Sistema (%1$s · %2$dx%3$d)</string>
+    <string name="diag_layer_fallback_fmt">Fallback (%1$s · %2$dx%3$d)</string>
+    <string name="diag_summary_fmt">Diagnóstico:\nUID: %1$s | Estado: %2$s\nDestino: %3$s (%4$dx%5$d)\nCapa puntero: %6$s</string>
+</resources>
