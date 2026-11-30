@@ -1,5 +1,3 @@
-<img width="864" height="1923" alt="52258" src="https://github.com/user-attachments/assets/402bb51b-6546-40d1-a142-4c0bc0a8014a" />
-<img width="864" height="1923" alt="52257" src="https://github.com/user-attachments/assets/73a5db0a-25d4-4571-82c4-cbc8b5d3643c" />
 # TV Trackpad
 
 Turn your Android phone into a **precision multitouch trackpad with an on-screen cursor** for controlling an external TV or monitor connected via USB-C / HDMI in extended/desktop mode, with no Bluetooth mouse or root required.
@@ -25,6 +23,14 @@ Turn your Android phone into a **precision multitouch trackpad with an on-screen
   - Clean vector icons for **Media Mode**, **Back**, **Apps** (`KEYCODE_ALL_APPS`), **Recents**, and a collapsible **Keyboard** bar supporting ASCII and full Unicode text (accents, `ñ`, symbols, and emojis) while preserving your clipboard.
 - **OLED Dim Mode**: Switches the trackpad UI to pure black and lowers screen brightness to minimum so your phone doesn't light up a dark room while watching movies.
 - **Auto Display Detection & Multi-language UI**: Automatically detects external displays and resolution/rotation changes, with built-in **English** and **Spanish** localization.
+
+## Screenshots
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/402bb51b-6546-40d1-a142-4c0bc0a8014a" alt="TV Trackpad screenshot 1" width="260" />
+  &nbsp;&nbsp;
+  <img src="https://github.com/user-attachments/assets/73a5db0a-25d4-4571-82c4-cbc8b5d3643c" alt="TV Trackpad screenshot 2" width="260" />
+</p>
 
 ## Requirements
 
