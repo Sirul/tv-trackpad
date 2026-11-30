@@ -27,9 +27,9 @@ Turn your Android phone into a **precision multitouch trackpad with an on-screen
 ## Screenshots
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/402bb51b-6546-40d1-a142-4c0bc0a8014a" alt="TV Trackpad screenshot 1" width="260" />
+  <img src="https://github.com/user-attachments/assets/15211acf-2ae3-4886-978c-df3114b2da6f" alt="TV Trackpad screenshot 1" width="260" />
   &nbsp;&nbsp;
-  <img src="https://github.com/user-attachments/assets/73a5db0a-25d4-4571-82c4-cbc8b5d3643c" alt="TV Trackpad screenshot 2" width="260" />
+  <img src="https://github.com/user-attachments/assets/9aa643e6-e3a5-4996-8487-a995a3d59183" alt="TV Trackpad screenshot 2" width="260" />
 </p>
 
 ## Requirements
