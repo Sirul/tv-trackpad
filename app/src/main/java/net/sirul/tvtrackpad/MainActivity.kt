@@ -74,6 +74,7 @@ class MainActivity : AppCompatActivity() {
         private const val CLIP_LABEL_TEMP = "TVTrackpadTempPaste"
         private const val REPEAT_INITIAL_DELAY_MS = 350L
         private const val REPEAT_INTERVAL_MS = 95L
+        private const val RELEASES_URL = "https://github.com/Sirul/tv-trackpad/releases"
 
         private val AUTO_HIDE_OPTIONS_SEC = intArrayOf(0, 3, 5, 10, 30)
 
@@ -1375,6 +1376,14 @@ class MainActivity : AppCompatActivity() {
         val switchAccel = view.findViewById<SwitchMaterial>(R.id.switchAcceleration)
         val switchNatural = view.findViewById<SwitchMaterial>(R.id.switchNaturalScroll)
         val txtDiag = view.findViewById<TextView>(R.id.txtDiagInfo)
+        val txtVersionReleases = view.findViewById<TextView>(R.id.txtVersionReleases)
+
+        txtVersionReleases.text = getString(R.string.settings_version_releases_fmt, BuildConfig.VERSION_NAME)
+        txtVersionReleases.setOnClickListener {
+            runCatching {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(RELEASES_URL)))
+            }
+        }
 
         // Snapshot current settings so Cancel / back-dismiss cleanly reverts live previews
         val origSens = trackpadView.sensitivity

@@ -95,6 +95,7 @@
     <string name="settings_save">Guardar</string>
     <string name="settings_cancel">Cancelar</string>
     <string name="settings_restart">Reiniciar</string>
+    <string name="settings_version_releases_fmt">TV Trackpad v%1$s · Comprobar actualizaciones ↗</string>
     <string name="toast_display_updated">Pantalla destino actualizada</string>
 
     <!-- Diagnostics -->
