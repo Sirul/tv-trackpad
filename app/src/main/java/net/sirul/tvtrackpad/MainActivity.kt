@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ComponentName
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
@@ -14,9 +15,11 @@ import android.hardware.display.DisplayManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Environment
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.provider.MediaStore
 import android.provider.Settings
 import android.view.Display
 import android.view.HapticFeedbackConstants
@@ -51,6 +54,8 @@ import android.graphics.drawable.Drawable
 import android.text.TextUtils
 import android.view.Gravity
 import android.widget.LinearLayout
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 import java.util.concurrent.Executors
 
@@ -125,6 +130,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var statusTitle: TextView
     private lateinit var statusSubtitle: TextView
     private lateinit var btnAction: MaterialButton
+    private lateinit var btnScreenshot: MaterialButton
     private lateinit var btnOled: MaterialButton
     private lateinit var btnSettings: MaterialButton
     private lateinit var keyboardBar: View
@@ -168,8 +174,8 @@ class MainActivity : AppCompatActivity() {
 
     // Zero-lag coalescing accumulator for high-rate 120Hz+ touch moves
     private val moveLock = Any()
-    private var pendingVScroll = 0
-    private var pendingHScroll = 0
+    private var pendingVScroll = 0f
+    private var pendingHScroll = 0f
     private var pendingDirectX = 0f
     private var pendingDirectY = 0f
     private var hasPendingDirectPos = false
@@ -184,6 +190,7 @@ class MainActivity : AppCompatActivity() {
     private var cursorX: Float = 960f
     private var cursorY: Float = 540f
     private var cursorScale: Float = DEFAULT_CURSOR_SCALE
+    private var isCursorLocateBoosted: Boolean = false
     private var autoHideSec: Int = DEFAULT_AUTO_HIDE_SEC
     private var shellOverlayActive: Boolean = false
     private var activeShellLayerName: String = "NONE"
@@ -195,6 +202,13 @@ class MainActivity : AppCompatActivity() {
     private val autoHideRunnable = Runnable {
         if (isActivityForeground && currentButtonsMask == 0) {
             applyCursorVisible(visible = false, animate = true)
+        }
+    }
+
+    private val cursorLocateRestoreRunnable = Runnable {
+        if (isCursorLocateBoosted) {
+            isCursorLocateBoosted = false
+            applyEffectiveCursorScale(cursorScale)
         }
     }
 
@@ -230,6 +244,8 @@ class MainActivity : AppCompatActivity() {
             activeShellLayerName = "NONE"
             runOnUiThread {
                 mainHandler.removeCallbacks(autoHideRunnable)
+                mainHandler.removeCallbacks(cursorLocateRestoreRunnable)
+                isCursorLocateBoosted = false
                 fallbackCursorOverlay.detach()
                 updateStatus(
                     dotColorRes = R.color.accent_amber,
@@ -252,6 +268,8 @@ class MainActivity : AppCompatActivity() {
         activeShellLayerName = "NONE"
         runOnUiThread {
             mainHandler.removeCallbacks(autoHideRunnable)
+            mainHandler.removeCallbacks(cursorLocateRestoreRunnable)
+            isCursorLocateBoosted = false
             fallbackCursorOverlay.detach()
             updateStatus(
                 dotColorRes = R.color.accent_red,
@@ -338,6 +356,11 @@ class MainActivity : AppCompatActivity() {
     override fun onStop() {
         isActivityForeground = false
         mainHandler.removeCallbacks(autoHideRunnable)
+        mainHandler.removeCallbacks(cursorLocateRestoreRunnable)
+        if (isCursorLocateBoosted) {
+            isCursorLocateBoosted = false
+            applyEffectiveCursorScale(cursorScale)
+        }
         // Release any held mouse button so nothing remains stuck when leaving the app
         if (currentButtonsMask != 0) {
             currentButtonsMask = 0
@@ -371,6 +394,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         mainHandler.removeCallbacks(autoHideRunnable)
+        mainHandler.removeCallbacks(cursorLocateRestoreRunnable)
         mainHandler.removeCallbacks(displayChangeDebounceRunnable)
         fallbackCursorOverlay.detach()
         displayManager.unregisterDisplayListener(displayListener)
@@ -400,6 +424,7 @@ class MainActivity : AppCompatActivity() {
         statusTitle = findViewById(R.id.statusTitle)
         statusSubtitle = findViewById(R.id.statusSubtitle)
         btnAction = findViewById(R.id.btnAction)
+        btnScreenshot = findViewById(R.id.btnScreenshot)
         btnOled = findViewById(R.id.btnOled)
         btnSettings = findViewById(R.id.btnSettings)
         keyboardBar = findViewById(R.id.keyboardBar)
@@ -480,6 +505,10 @@ class MainActivity : AppCompatActivity() {
                 wakeCursor(animate = false)
             }
 
+            override fun onLocateCursor() {
+                triggerCursorLocateBoost()
+            }
+
             override fun onMove(dx: Int, dy: Int) {
                 wakeCursor(animate = false)
                 cursorX = (cursorX + dx.toFloat()).coerceIn(0f, (screenWidth - 1).toFloat())
@@ -490,7 +519,7 @@ class MainActivity : AppCompatActivity() {
                 enqueueDirectUpdate(x = cursorX, y = cursorY)
             }
 
-            override fun onScroll(vScroll: Int, hScroll: Int) {
+            override fun onScroll(vScroll: Float, hScroll: Float) {
                 wakeCursor(animate = false)
                 enqueueDirectUpdate(
                     x = cursorX,
@@ -531,9 +560,9 @@ class MainActivity : AppCompatActivity() {
                     val svc = mouseService ?: return@execute
                     runCatching {
                         val downMask = currentButtonsMask or buttonMask
-                        svc.sendDirectMouseAt(downMask, clickX, clickY, 0, 0)
+                        svc.sendDirectMouseAt(downMask, clickX, clickY, 0f, 0f)
                         Thread.sleep(20)
-                        svc.sendDirectMouseAt(currentButtonsMask, clickX, clickY, 0, 0)
+                        svc.sendDirectMouseAt(currentButtonsMask, clickX, clickY, 0f, 0f)
                     }
                 }
             }
@@ -570,6 +599,13 @@ class MainActivity : AppCompatActivity() {
     private fun applyCursorScale(scale: Float) {
         val clamped = scale.coerceIn(0.6f, 2.5f)
         cursorScale = clamped
+        isCursorLocateBoosted = false
+        mainHandler.removeCallbacks(cursorLocateRestoreRunnable)
+        applyEffectiveCursorScale(clamped)
+    }
+
+    private fun applyEffectiveCursorScale(effectiveScale: Float) {
+        val clamped = effectiveScale.coerceIn(0.6f, 4.2f)
         if (shellOverlayActive) {
             ipcExecutor.execute {
                 val svc = mouseService ?: return@execute
@@ -580,7 +616,19 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun enqueueDirectUpdate(x: Float, y: Float, vScroll: Int = 0, hScroll: Int = 0) {
+    private fun triggerCursorLocateBoost() {
+        wakeCursor(animate = false)
+        val boosted = (cursorScale * 2.3f).coerceIn(2.0f, 3.8f)
+        if (!isCursorLocateBoosted) {
+            isCursorLocateBoosted = true
+            applyEffectiveCursorScale(boosted)
+            trackpadView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+        }
+        mainHandler.removeCallbacks(cursorLocateRestoreRunnable)
+        mainHandler.postDelayed(cursorLocateRestoreRunnable, 1100L)
+    }
+
+    private fun enqueueDirectUpdate(x: Float, y: Float, vScroll: Float = 0f, hScroll: Float = 0f) {
         var shouldSchedule = false
         synchronized(moveLock) {
             pendingDirectX = x
@@ -603,11 +651,11 @@ class MainActivity : AppCompatActivity() {
             while (true) {
                 val dirX: Float
                 val dirY: Float
-                val sendV: Int
-                val sendH: Int
+                val sendV: Float
+                val sendH: Float
 
                 synchronized(moveLock) {
-                    if (!hasPendingDirectPos && pendingVScroll == 0 && pendingHScroll == 0) {
+                    if (!hasPendingDirectPos && pendingVScroll == 0f && pendingHScroll == 0f) {
                         flushScheduled = false
                         return@execute
                     }
@@ -616,8 +664,8 @@ class MainActivity : AppCompatActivity() {
                     sendV = pendingVScroll
                     sendH = pendingHScroll
                     hasPendingDirectPos = false
-                    pendingVScroll = 0
-                    pendingHScroll = 0
+                    pendingVScroll = 0f
+                    pendingHScroll = 0f
                 }
 
                 val svc = mouseService ?: continue
@@ -635,7 +683,95 @@ class MainActivity : AppCompatActivity() {
         ipcExecutor.execute {
             val svc = mouseService ?: return@execute
             runCatching {
-                svc.sendDirectMouseAt(buttons, x, y, 0, 0)
+                svc.sendDirectMouseAt(buttons, x, y, 0f, 0f)
+            }
+        }
+    }
+
+    private fun captureExternalScreenshot() {
+        val targetId = activeTargetDisplayId
+        if (targetId < 0) {
+            Toast.makeText(this, R.string.toast_screenshot_no_display, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val svc = mouseService
+        if (svc == null) {
+            Toast.makeText(this, R.string.toast_screenshot_failed, Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        btnScreenshot.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
+        btnScreenshot.isEnabled = false
+        btnScreenshot.alpha = 0.5f
+
+        val wasVisible = isCursorVisible
+        val useShellOverlay = shellOverlayActive
+        if (wasVisible && !useShellOverlay && fallbackCursorOverlay.isAttached) {
+            fallbackCursorOverlay.setVisible(false, animate = false)
+        }
+
+        ipcExecutor.execute {
+            var pendingUri: Uri? = null
+            var errorMsg = "unknown"
+            try {
+                val stamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
+                val values = ContentValues().apply {
+                    put(MediaStore.Images.Media.DISPLAY_NAME, "TVTrackpad_$stamp.png")
+                    put(MediaStore.Images.Media.MIME_TYPE, "image/png")
+                    put(
+                        MediaStore.Images.Media.RELATIVE_PATH,
+                        "${Environment.DIRECTORY_PICTURES}/TVTrackpad"
+                    )
+                    put(MediaStore.Images.Media.IS_PENDING, 1)
+                }
+                pendingUri = contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+                val uri = pendingUri ?: throw IllegalStateException("MediaStore insert returned null")
+
+                if (wasVisible) {
+                    if (useShellOverlay) {
+                        runCatching { svc.setCursorVisible(false, false) }
+                    }
+                    runCatching { Thread.sleep(70) }
+                }
+
+                val pfd = contentResolver.openFileDescriptor(uri, "w")
+                    ?: throw IllegalStateException("Could not open MediaStore fd")
+                errorMsg = pfd.use { fd ->
+                    svc.captureDisplayScreenshot(targetId, fd)
+                }
+
+                if (errorMsg.isEmpty()) {
+                    val doneValues = ContentValues().apply {
+                        put(MediaStore.Images.Media.IS_PENDING, 0)
+                    }
+                    contentResolver.update(uri, doneValues, null, null)
+                } else {
+                    runCatching { contentResolver.delete(uri, null, null) }
+                }
+            } catch (t: Throwable) {
+                errorMsg = t.message ?: t.javaClass.simpleName
+                pendingUri?.let { uri -> runCatching { contentResolver.delete(uri, null, null) } }
+            } finally {
+                if (wasVisible && useShellOverlay && isActivityForeground) {
+                    runCatching { svc.setCursorVisible(true, false) }
+                }
+                val succeeded = errorMsg.isEmpty()
+                runOnUiThread {
+                    btnScreenshot.isEnabled = true
+                    btnScreenshot.alpha = 1f
+                    if (wasVisible && isActivityForeground) {
+                        if (!shellOverlayActive && fallbackCursorOverlay.isAttached) {
+                            fallbackCursorOverlay.setVisible(true, animate = false)
+                        }
+                        isCursorVisible = true
+                        rescheduleAutoHide()
+                    }
+                    Toast.makeText(
+                        this,
+                        if (succeeded) R.string.toast_screenshot_saved else R.string.toast_screenshot_failed,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
             }
         }
     }
@@ -649,6 +785,7 @@ class MainActivity : AppCompatActivity() {
                 checkShizukuAndBind()
             }
         }
+        btnScreenshot.setOnClickListener { captureExternalScreenshot() }
         btnSettings.setOnClickListener { showSettingsDialog() }
         btnOled.setOnClickListener { toggleOledMode() }
 
@@ -1150,6 +1287,8 @@ class MainActivity : AppCompatActivity() {
             if (startResp.startsWith("ERR:")) {
                 val errMsg = startResp.removePrefix("ERR:")
                 runOnUiThread {
+                    mainHandler.removeCallbacks(cursorLocateRestoreRunnable)
+                    isCursorLocateBoosted = false
                     shellOverlayActive = false
                     activeShellLayerName = "NONE"
                     fallbackCursorOverlay.detach()
@@ -1175,6 +1314,8 @@ class MainActivity : AppCompatActivity() {
             }
 
             runOnUiThread {
+                mainHandler.removeCallbacks(cursorLocateRestoreRunnable)
+                isCursorLocateBoosted = false
                 var overlayAttached = shellAttached
                 var overlayNeedsPermission = false
 

@@ -99,7 +99,7 @@ class ExternalCursorOverlay(private val baseContext: Context) {
         val prevX = cursorX
         val prevY = cursorY
 
-        cursorScale = initialScale.coerceIn(0.6f, 2.5f)
+        cursorScale = initialScale.coerceIn(0.6f, 4.2f)
         detach()
 
         val displayContext = try {
@@ -170,6 +170,7 @@ class ExternalCursorOverlay(private val baseContext: Context) {
                     if (windowType != WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY) {
                         applyTrustedOverlayFlag(this)
                     }
+                    softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN
                     title = "TVTrackpadCursor"
                 }
 
@@ -213,7 +214,7 @@ class ExternalCursorOverlay(private val baseContext: Context) {
     }
 
     fun setScale(scale: Float) {
-        val clamped = scale.coerceIn(0.6f, 2.5f)
+        val clamped = scale.coerceIn(0.6f, 4.2f)
         cursorScale = clamped
         val sprite = spriteView ?: return
         sprite.updateUserScale(clamped)
@@ -362,7 +363,7 @@ class ExternalCursorOverlay(private val baseContext: Context) {
         }
 
         private fun rebuildGeometry(userScale: Float) {
-            effectiveScale = baseScale * userScale.coerceIn(0.6f, 2.5f)
+            effectiveScale = baseScale * userScale.coerceIn(0.6f, 4.2f)
             val s = effectiveScale
 
             strokePaint.strokeWidth = 2.0f * s

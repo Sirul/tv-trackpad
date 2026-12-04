@@ -9,13 +9,16 @@ Turn your Android phone into a **precision multitouch trackpad with an on-screen
   - **1-finger tap**: Left click.
   - **Double-tap & drag** *(or hold the Left Click button)*: Click-and-drag for selecting text, moving windows, or scrubbing timelines.
   - **2-finger tap**: Right click.
-  - **2-finger drag**: Vertical and horizontal scrolling (with optional natural scroll).
+  - **2-finger drag**: Smooth continuous vertical and horizontal scrolling (with optional natural scroll).
   - **3-finger tap**: Middle click.
+  - **Shake-to-find cursor**: Quickly wiggle your finger back and forth on the trackpad to temporarily enlarge the pointer (macOS-style) so you can spot it instantly on a large TV.
   - Built-in idle gesture hints directly on the trackpad surface.
 - **High-Layer External Display Cursor**:
   - Renders a crisp, hardware-composited arrow pointer directly via **SurfaceFlinger** (`SurfaceControl` + `HardwareBuffer` / `BLASTBufferQueue`) from the Shizuku `shell` process at the top Z-layer (`Int.MAX_VALUE`), drawing above the taskbar, app drawer, and SystemUI without requiring any Accessibility Service.
   - Automatically falls back to a GPU-translated `TYPE_APPLICATION_OVERLAY` cursor sprite (`ExternalCursorOverlay`) if direct SurfaceFlinger attachment is unavailable.
   - Configurable **pointer size** (`0.6x-2.5x`, live preview on the TV) and **auto-hide fade-out** (`Off / 3s / 5s / 10s / 30s`), plus automatic hiding when backgrounding the app or locking your phone.
+- **External Display Screenshot**:
+  - One-tap camera button in the top bar captures a clean PNG screenshot of the external TV/monitor (automatically hiding the cursor during capture) and saves it straight to `Pictures/TVTrackpad` in your phone's Gallery with zero storage permissions required.
 - **Media Remote Mode & Quick TV App Launcher**:
   - Toggle Media Mode to frame the compact trackpad between a **Quick TV App Launcher** strip on top and **Playback** (Rewind / Play-Pause / Fast Forward) + **Volume** (Vol- / Mute / Vol+ with hold-to-repeat) controls below.
   - Auto-detects installed streaming and media apps (Netflix, YouTube, Prime Video, Disney+, Max, Movistar+, Plex, Kodi, Jellyfin, VLC, Twitch, Spotify, and more) via Play-Store-safe `<queries>` declarations (no `QUERY_ALL_PACKAGES`), plus a `+` button to add custom apps and launch them directly onto the external display in fullscreen.

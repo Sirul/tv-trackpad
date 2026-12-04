@@ -12,6 +12,10 @@
     <string name="btn_oled">OLED</string>
     <string name="btn_oled_normal">Normal</string>
     <string name="btn_settings">Settings</string>
+    <string name="btn_screenshot">Capture TV screenshot</string>
+    <string name="toast_screenshot_saved">TV screenshot saved to Gallery</string>
+    <string name="toast_screenshot_failed">Could not capture TV screen</string>
+    <string name="toast_screenshot_no_display">No external display connected</string>
 
     <!-- Trackpad & mouse buttons -->
     <string name="trackpad_hint_1">1 finger: move  ·  Tap: left click</string>

@@ -1,5 +1,7 @@
 package net.sirul.tvtrackpad;
 
+import android.os.ParcelFileDescriptor;
+
 interface IMouseService {
     void destroy() = 16777114; // Shizuku UserService destroy transaction
 
@@ -7,8 +9,7 @@ interface IMouseService {
      * Configures direct mouse injection for targetDisplayId and attempts to attach a
      * high-layer system cursor overlay directly from the shell (UID 2000) process.
      *
-     * Returns "OK|<layerName>|<width>|<height>|<detail>" on success (where layerName is
-     * "TYPE_POINTER", "TYPE_SECURE_SYSTEM_OVERLAY", "TYPE_DISPLAY_OVERLAY", or "NONE"),
+     * Returns "OK|<layerName>|<width>|<height>|<detail>" on success,
      * or "ERR:<message>" on failure.
      */
     String startMouse(int targetDisplayId, int displayWidth, int displayHeight, float cursorScale) = 1;
@@ -25,12 +26,12 @@ interface IMouseService {
 
     /**
      * Oneway direct mouse injection at exact (x, y) coordinates on targetDisplayId,
-     * keeping the visual cursor overlay and injected MotionEvents pixel-synchronized.
+     * with continuous float scroll axes keeping visual cursor and MotionEvents synchronized.
      */
-    oneway void sendDirectMouseAt(int buttons, float x, float y, int vScroll, int hScroll) = 4;
+    oneway void sendDirectMouseAt(int buttons, float x, float y, float vScroll, float hScroll) = 4;
 
     /**
-     * Injects a single KeyEvent (down + up) targeted to targetDisplayId.
+     * Injects a single KeyEvent (down + 12ms pause + up) targeted to targetDisplayId.
      */
     boolean injectKeyEvent(int keyCode, int targetDisplayId) = 5;
 
@@ -51,7 +52,7 @@ interface IMouseService {
     boolean grantOverlayPermission(String packageName) = 8;
 
     /**
-     * Updates cursor size scale multiplier (e.g. 0.6f..2.5f) on the shell cursor overlay.
+     * Updates cursor size scale multiplier (supports up to 4.2f for shake-to-find boost).
      */
     oneway void setCursorScale(float scale) = 9;
 
@@ -74,4 +75,10 @@ interface IMouseService {
      * Launches an app directly onto targetDisplayId (requesting fullscreen windowing mode).
      */
     boolean launchAppOnDisplay(String packageName, int targetDisplayId) = 13;
+
+    /**
+     * Captures a PNG screenshot of targetDisplayId directly into outFd via screencap.
+     * Returns "" on success or an error message on failure.
+     */
+    String captureDisplayScreenshot(int targetDisplayId, in ParcelFileDescriptor outFd) = 14;
 }

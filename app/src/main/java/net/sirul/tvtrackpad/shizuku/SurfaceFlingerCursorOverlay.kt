@@ -89,7 +89,7 @@ class SurfaceFlingerCursorOverlay(private val uiHandler: Handler) {
 
         detach()
 
-        userScale = initialScale.coerceIn(0.6f, 2.5f)
+        userScale = initialScale.coerceIn(0.6f, 4.2f)
 
         val info = queryDisplayInfo(display)
         screenWidth = info.width
@@ -208,7 +208,7 @@ class SurfaceFlingerCursorOverlay(private val uiHandler: Handler) {
     fun setScale(scale: Float) {
         val sc = surfaceControl ?: return
         if (!sc.isValid) return
-        val clamped = scale.coerceIn(0.6f, 2.5f)
+        val clamped = scale.coerceIn(0.6f, 4.2f)
         if (userScale == clamped) return
         userScale = clamped
         rebuildBitmaps()
